@@ -1,4 +1,5 @@
 import { assert } from 'chai';
+import * as sinon from 'sinon';
 import * as exec from 'child_process';
 import { before } from 'mocha';
 import * as path from 'path';
@@ -49,6 +50,16 @@ describe('Maven Tests', async () => {
         // Install maven dependencies
         exec.execSync('mvn clean install', { cwd: path.join(__dirname, '..', 'resources', 'maven', 'treeTestsProjects', 'multiPomDependency') });
         MavenUtils.installMavenGavReader();
+    });
+
+    it('Install Maven GAV Reader uses a Maven 3.10-compatible install plugin', () => {
+        const executeCmd: sinon.SinonStub = sinon.stub(ScanUtils, 'executeCmd').returns('ok');
+        try {
+            MavenUtils.installMavenGavReader();
+            assert.match(executeCmd.firstCall.args[0], /maven-install-plugin:3\.1\.4:install-file/);
+        } finally {
+            executeCmd.restore();
+        }
     });
 
     /**
