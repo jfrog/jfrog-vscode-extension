@@ -397,7 +397,7 @@ export class MavenUtils {
      */
     public static installMavenGavReader(): string {
         const output: string = ScanUtils.executeCmd(
-            `mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile="${MavenUtils.MAVEN_GAV_READER}"`
+            `mvn org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file -Dfile="${MavenUtils.MAVEN_GAV_READER}"`
         );
         MavenUtils.mavenGavReaderInstalled = true;
         return output;
